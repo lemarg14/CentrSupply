@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Logistique · CENTR Supply</title>
+<meta name="claude:search" content="Page Logistique de Centr Supply : guide des services façon transporteur, avec simulateur de coût mensuel, dix-huit prestations détaillées et leurs prix, grille tarifaire complète, exemple chiffré à 500 commandes et engagements.">
+<meta name="description" content="Réception, stockage, préparation, expédition et retours depuis Colombelles (Caen). 0,79 € HT la commande, départ le jour même avant 14 h, sans frais fixes ni engagement.">
+<meta name="theme-color" content="#F8FBF4" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0A0C09" media="(prefers-color-scheme: dark)">
+<script>try{var t=localStorage.getItem("centr-theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=Onest:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="nav">
+  <div class="main">
+    <a class="logo" href="index.html" aria-label="Centr Supply, accueil"><span>centr<span class="dot">.</span></span><small>supply</small></a>
+    <ul class="nav-links"><li><a href="logistique.html" aria-current="page">Logistique</a></li><li><a href="import-export.html">Import-export</a></li><li><a href="index.html#transport">Transport<span class="soon">2027</span></a></li><li><a href="catalogue.html">Catalogue pro</a></li><li><a href="contact.html">Contact</a></li></ul>
+    <div class="nav-right">
+      <button class="theme-btn" id="theme-btn" type="button" aria-label="Changer de thème (clair ou nuit)"><svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg></button>
+      <a class="btn btn-primary" href="contact.html">Devis en 2 min</a>
+      <button class="menu-btn" id="menu-btn" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Ouvrir le menu"><span></span></button>
+    </div>
+  </div>
+  <div class="mobile-menu" id="mobile-menu" hidden><div class="wrap"><ul><li><a href="index.html">Accueil</a></li><li><a href="logistique.html" aria-current="page">Logistique</a></li><li><a href="import-export.html">Import-export</a></li><li><a href="index.html#transport">Transport<span class="soon">2027</span></a></li><li><a href="catalogue.html">Catalogue pro</a></li><li><a href="contact.html">Contact</a></li></ul></div></div>
+</header>
+<main>
+<style>
+.calc{background:var(--surface);color:var(--ink);padding:clamp(20px,2.6vw,28px);display:grid;gap:16px;box-shadow:0 50px 100px -40px rgba(0,0,0,.7)}
+.calc-top{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap}
+.calc-top b{font-family:var(--display);font-weight:650;font-size:1.2rem;letter-spacing:-.02em}
+.calc-top span{font-size:.78rem;color:var(--muted)}
+.sl{display:grid;gap:4px}
+.sl-h{display:flex;justify-content:space-between;font-size:.86rem;font-weight:600}
+.sl-h output{font-family:var(--mono);color:var(--accent);font-variant-numeric:tabular-nums}
+.sl input[type=range]{width:100%;accent-color:var(--accent);height:26px}
+.sl-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.sl-row input{font:inherit;font-size:16px;width:100%;padding:10px;border:1px solid var(--line);background:var(--bg-2);color:var(--ink);min-height:46px}
+.sl-row label{font-size:.8rem;font-weight:600;color:var(--muted)}
+.tog{display:flex;align-items:center;gap:10px;font-size:.9rem;cursor:pointer}
+.tog input{width:20px;height:20px;accent-color:var(--accent)}
+.res{display:flex;justify-content:space-between;align-items:end;gap:12px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:14px}
+.res .tot{font-family:var(--display);font-weight:700;font-size:clamp(2rem,4vw,2.8rem);letter-spacing:-.03em;line-height:1;font-variant-numeric:tabular-nums;white-space:nowrap}
+.res .per{font-size:.86rem;color:var(--muted)}
+.rows{display:grid;gap:3px;font-size:.84rem}
+.rows div{display:flex;justify-content:space-between;color:var(--muted)}
+.rows b{color:var(--ink);font-weight:500;font-family:var(--mono);font-variant-numeric:tabular-nums}
+.saved{display:flex;gap:10px;align-items:center;background:var(--accent-soft);color:var(--link);padding:10px 12px;font-size:.86rem;font-weight:500}
+.saved b{font-family:var(--mono)}
+.calc .fine{font-size:.74rem;color:var(--muted)}
+
+.quote{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:clamp(28px,5vw,72px);align-items:start}
+.quote blockquote{margin:0;font-family:var(--display);font-weight:600;font-size:clamp(1.3rem,2.4vw,1.8rem);letter-spacing:-.02em;line-height:1.3;border-left:2px solid var(--accent);padding-left:24px}
+.pains{display:grid;border-top:1px solid var(--line)}
+.pains div{display:grid;grid-template-columns:200px 1fr;gap:20px;padding:16px 0;border-bottom:1px solid var(--line)}
+.pains b{font-weight:650}
+.pains span{color:var(--muted);font-size:.95rem}
+
+.grp-nav{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:28px}
+.grp-nav a{font-size:.88rem;font-weight:600;text-decoration:none;padding:10px 14px;border:1px solid var(--line);background:var(--surface)}
+.grp-nav a:hover{border-color:var(--ink)}
+.grp{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,2.2fr);gap:clamp(20px,4vw,56px);padding-block:36px;border-top:1px solid var(--ink);scroll-margin-top:110px}
+.grp-h{display:grid;gap:8px;align-content:start}
+.grp-h h3{font-size:1.5rem}
+.grp-h p{color:var(--muted);font-size:.95rem}
+.svl{display:grid;border-top:1px solid var(--line)}
+.sv{border-bottom:1px solid var(--line)}
+.sv summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:40px minmax(0,1fr) auto 20px;gap:14px;align-items:center;padding:18px 0}
+.sv summary::-webkit-details-marker{display:none}
+.sv summary::after{content:"+";font-family:var(--mono);color:var(--accent);font-size:1.2rem;transition:transform .2s;text-align:right}
+.sv[open] summary::after{transform:rotate(45deg)}
+.sv .n{font-family:var(--mono);font-size:.76rem;color:var(--muted)}
+.sv .t{font-weight:650;font-size:1.04rem}
+.sv .p{font-family:var(--mono);font-size:.84rem;color:var(--accent);white-space:nowrap}
+.sv-b{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:28px;padding:0 0 24px 54px}
+.sv-b p{color:var(--muted);margin-bottom:10px}
+.prl{display:grid;align-content:start;border-top:1px solid var(--line)}
+.prl div{display:flex;justify-content:space-between;gap:14px;padding:9px 0;border-bottom:1px solid var(--line);font-size:.9rem}
+.prl b{font-family:var(--mono);font-weight:500;white-space:nowrap}
+.cond{margin-top:8px;font-size:.88rem;color:var(--muted)}
+
+.ex{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:clamp(28px,5vw,72px);align-items:start}
+.ex .price td.v{color:var(--ink)}
+.ex .price tr.sum td{border-top:1px solid var(--ink);border-bottom:0;font-weight:700;font-size:1.05rem}
+.time{background:var(--dark);color:var(--dark-fg);padding:28px;display:grid;gap:10px}
+.time b{font-family:var(--display);font-size:3.2rem;font-weight:700;letter-spacing:-.04em;line-height:1}
+.time p{color:var(--dark-muted)}
+
+.eng{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:1px;background:var(--dark-line);border:1px solid var(--dark-line)}
+.eng div{background:var(--dark);padding:24px;display:grid;gap:8px;align-content:start}
+.eng b{font-family:var(--display);font-weight:650;font-size:1.08rem}
+.eng p{color:var(--dark-muted);font-size:.9rem}
+.eng i{width:22px;height:2px;background:var(--accent)}
+
+.conds{margin-top:28px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 40px}
+.conds li{font-size:.9rem;color:var(--muted)}
+.ref{border:1px solid var(--line);padding:22px;display:flex;justify-content:space-between;gap:20px;align-items:center;flex-wrap:wrap;margin-top:28px;background:var(--bg-2)}
+
+@media (max-width:1000px){.quote,.ex,.grp{grid-template-columns:1fr}.eng{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:720px){
+  .calc{border-radius:20px}
+  .sl-row{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .pains div{grid-template-columns:1fr;gap:2px}
+  .grp-nav{flex-wrap:nowrap;overflow-x:auto;margin:0 calc(-1 * var(--gr)) 18px calc(-1 * var(--gl));padding:0 var(--gr) 0 var(--gl);scrollbar-width:none}
+  .grp-nav::-webkit-scrollbar{display:none}
+  .grp-nav a{flex:none;border-radius:20px}
+  .grp{padding-block:24px}
+  .sv summary{grid-template-columns:30px minmax(0,1fr) 18px;gap:10px}
+  .sv .p{grid-column:2;grid-row:2;font-size:.8rem}
+  .sv summary::after{grid-row:1/span 2;grid-column:3}
+  .sv-b{grid-template-columns:1fr;padding-left:0;gap:16px}
+  .eng.rail>*{flex-basis:70%;border:1px solid var(--dark-line)}
+  .conds{grid-template-columns:1fr}
+  .time{border-radius:16px}
+  .ref{border-radius:16px}
+}
+</style>
+
+<section class="phero">
+  <div class="wrap">
+    <div class="phero-copy">
+      <span class="crumb"><a href="index.html">Accueil</a> / Logistique</span>
+      <h1>Vos commandes parties le jour même, depuis la France.</h1>
+      <p class="lede">Réception, stockage, préparation, expédition et retours depuis notre entrepôt de Colombelles, près de Caen. Au prix d'un agent, avec un vrai service en français.</p>
+      <div class="facts-row"><span>0,79 € HT / commande</span><span>Départ avant 14 h</span><span>0 € de frais fixes</span><span>Opérationnel en 48 h</span></div>
+      <div class="ctas"><a class="btn btn-primary" href="contact.html#logistique">Demander un devis <span class="arr">→</span></a><a class="btn btn-ghost" href="#tarifs">Grille tarifaire</a></div>
+    </div>
+
+    <form class="calc" id="calc" aria-label="Estimer votre coût logistique mensuel" onsubmit="return false">
+      <div class="calc-top" id="estimer"><b>Estimez votre coût mensuel</b><span>HT · hors transport</span></div>
+      <div class="sl"><div class="sl-h"><label for="k-orders">Commandes par mois</label><output id="v-orders">500</output></div><input type="range" id="k-orders" min="0" max="5000" step="10" value="500"></div>
+      <div class="sl"><div class="sl-h"><label for="k-items">Articles par commande</label><output id="v-items">2</output></div><input type="range" id="k-items" min="1" max="10" step="1" value="2"></div>
+      <div class="sl"><div class="sl-h"><label for="k-returns">Taux de retour</label><output id="v-returns">5 %</output></div><input type="range" id="k-returns" min="0" max="30" step="1" value="5"></div>
+      <div class="sl-row">
+        <div class="sl"><label for="k-pal">Palettes</label><input type="number" id="k-pal" min="0" value="2" inputmode="numeric"></div>
+        <div class="sl"><label for="k-bacs">Bacs 26 L</label><input type="number" id="k-bacs" min="0" value="0" inputmode="numeric"></div>
+        <div class="sl"><label for="k-cartons">Cartons reçus</label><input type="number" id="k-cartons" min="0" value="0" inputmode="numeric"></div>
+      </div>
+      <label class="tog"><input type="checkbox" id="k-pack"> Je fournis mes emballages</label>
+      <div class="res"><div class="tot" id="c-total">—</div><div class="per" id="c-per">—</div></div>
+      <div class="rows" id="c-rows"></div>
+      <div class="saved">Temps rendu à votre marque : <b id="c-hours">—</b> par mois, à 3 minutes par colis.</div>
+      <p class="fine">Estimation indicative selon notre grille, emballage standard compté à 0,30 €. Le devis final dépend de vos produits.</p>
+    </form>
+  </div>
+</section>
+
+<section style="padding-block:0">
+  <div class="wrap">
+    <div class="figs">
+      <div><b>24–72 h</b><span>livraison en France, rapide en Belgique, au Luxembourg et en Suisse</span></div>
+      <div><b>14 h</b><span>commande reçue avant, remise au transporteur le jour même</span></div>
+      <div><b>24–48 h</b><span>pour que votre stock reçu soit disponible à la vente</span></div>
+      <div><b>0 €</b><span>de frais fixes, sans minimum ni engagement de durée</span></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap quote">
+    <div>
+      <div class="kicker">Il est 23 h</div>
+      <h2 style="margin-top:14px">Et vous faites encore des colis.</h2>
+      <blockquote style="margin-top:28px">« Les ventes décollent enfin. Et c'est justement là que tout se complique. »</blockquote>
+    </div>
+    <div class="pains">
+      <div><b>Le temps qui file</b><span>Chaque colis prend quelques minutes. Sur des centaines de commandes, ce sont des journées entières qui ne servent ni à vendre ni à créer.</span></div>
+      <div><b>Les délais qui coûtent des ventes</b><span>Livrer en 10 à 15 jours depuis l'Asie, ce sont des relances, des avis négatifs, des litiges, et de nouvelles taxes par colis à l'import.</span></div>
+      <div><b>La place qui manque</b><span>Le stock envahit le garage ou la réserve. Impossible de commander plus gros pour acheter moins cher.</span></div>
+      <div><b>Les retours que personne ne gère</b><span>Des colis qui reviennent sans adresse en France, des produits revendables qui dorment.</span></div>
+      <div><b>Les logisticiens pas faits pour vous</b><span>Frais d'entrée, minimum de commandes, engagement d'un an, réponse en trois jours.</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="alt" id="services">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="kicker">Nos services</div>
+      <h2>Dix-huit services, un seul partenaire, une seule facture.</h2>
+    </div>
+    <nav class="grp-nav" aria-label="Familles de services"><a href="#g1">E-commerce</a><a href="#g2">B2B et volumes</a><a href="#g3">Services en plus</a><a href="#g4">Pros de Caen</a><a href="#g5">Manutention sur site</a></nav>
+    <div class="grp" id="g1"><div class="grp-h"><h3>E-commerce</h3><p>Le cœur de notre métier : vos commandes en ligne préparées et expédiées chaque jour.</p></div><div class="svl">
+<details class="sv" open><summary><span class="n">01</span><span class="t">Préparation et expédition des commandes</span><span class="p">0,79 € / commande</span></summary><div class="sv-b"><div><p>Vos commandes arrivent automatiquement depuis votre boutique. On les prépare, on les emballe selon vos consignes et on les remet au transporteur le jour même.</p><ul class="checks"><li>Connexion Shopify ou TikTok Shop</li><li>Départ le jour même avant 14 h</li><li>Cartes, flyers ou échantillons glissés dans le colis</li><li>Suivi transmis à votre boutique</li><li>Mondial Relay, Colis Privé, Chronopost…</li></ul></div><div class="prl"><div><span>Préparation (2 à 3 articles inclus)</span><b>0,79 € / commande</b></div><div><span>Article supplémentaire</span><b>0,10 €</b></div><div><span>Emballage standard</span><b>0,10 à 0,50 €</b></div><div><span>Votre propre emballage</span><b>offert</b></div><div><span>Transport</span><b>prix négocié, sans marge</b></div></div></div></details>
+<details class="sv"><summary><span class="n">02</span><span class="t">Réception et mise en stock</span><span class="p">offerte</span></summary><div class="sv-b"><div><p>Chaque arrivage est compté, contrôlé et rangé dans un emplacement identifié. En cas d&#x27;écart ou de carton abîmé, vous recevez une photo le jour même.</p><ul class="checks"><li>Comptage par référence</li><li>Photos des écarts et dommages</li><li>Stock disponible sous 24 à 48 h</li></ul></div><div class="prl"><div><span>Première réception</span><b>offerte</b></div><div><span>Réceptions suivantes</span><b>0,50 € / carton</b></div></div></div></details>
+<details class="sv"><summary><span class="n">03</span><span class="t">Stockage</span><span class="p">2 € / mois</span></summary><div class="sv-b"><div><p>Un stockage propre et sec, adapté aux petits comme aux gros stocks, avec suivi des lots et des dates pour les produits concernés.</p><ul class="checks"><li>Bacs pour les petits stocks, palettes pour les gros</li><li>Suivi FIFO et dates limites (compléments, cosmétiques)</li><li>Inventaire tournant chaque mois</li></ul></div><div class="prl"><div><span>Bac de 26 L</span><b>2 € / mois</b></div><div><span>Palette</span><b>14 € / mois</b></div><div><span>Volume réel ajusté sur photo ou dimensions</span><b>inclus</b></div></div></div></details>
+<details class="sv"><summary><span class="n">04</span><span class="t">Gestion des retours</span><span class="p">2 € / retour</span></summary><div class="sv-b"><div><p>Une adresse de retour en France pour vos clients. On contrôle chaque produit, on le remet en stock s&#x27;il est revendable, et on vous prévient sinon.</p><ul class="checks"><li>Contrôle produit à réception</li><li>Remise en stock automatique</li><li>Photo envoyée à votre SAV si abîmé</li><li>Récapitulatif mensuel</li></ul></div><div class="prl"><div><span>Retour contrôlé et remis en stock</span><b>2 € / retour</b></div></div></div></details>
+<details class="sv"><summary><span class="n">05</span><span class="t">Kitting et personnalisation</span><span class="p">dès 0,25 € / kit</span></summary><div class="sv-b"><div><p>Coffrets, packs, lots et éditions spéciales montés chez nous, prêts à être expédiés.</p><ul class="checks"><li>Packs et lots (ex. 3 pour 2)</li><li>Coffrets cadeaux, mise sous étui</li><li>Ajout de goodies, échantillons, flyers</li><li>Étiquetage en français, codes-barres</li></ul></div><div class="prl"><div><span>Kit simple (2 à 3 éléments)</span><b>dès 0,25 € / kit</b></div><div><span>Coffret ou kit complexe</span><b>dès 0,50 € / kit</b></div></div></div></details>
+</div></div>
+<div class="grp" id="g2"><div class="grp-h"><h3>B2B et volumes</h3><p>Pour approvisionner vos revendeurs, vos boutiques, vos salons ou les marketplaces.</p></div><div class="svl">
+<details class="sv"><summary><span class="n">06</span><span class="t">Envois B2B groupés</span><span class="p">1,50 € / carton</span></summary><div class="sv-b"><div><p>Préparation de cartons et de palettes pour vos revendeurs, magasins, salons ou partenaires.</p><ul class="checks"><li>Cartons mono ou multi-références</li><li>Bons de livraison joints</li><li>Palettes préparées et filmées</li></ul></div><div class="prl"><div><span>Carton mono-référence</span><b>1,50 € / carton</b></div><div><span>Carton multi-références</span><b>2,20 € / carton</b></div><div><span>Préparation et filmage palette</span><b>12 € / palette</b></div></div></div></details>
+<details class="sv"><summary><span class="n">07</span><span class="t">Cross-docking</span><span class="p">0,90 € / carton</span></summary><div class="sv-b"><div><p>Votre marchandise est reçue puis renvoyée rapidement, sans stockage long : éclatement d&#x27;un arrivage, regroupement de lots, envoi vers un autre entrepôt.</p><ul class="checks"><li>Réception, tri et réexpédition</li><li>Idéal pour les arrivages d&#x27;Asie</li><li>Pour revendeurs et flippers sans local</li></ul></div><div class="prl"><div><span>Entrée et sortie</span><b>0,90 € / carton</b></div></div></div></details>
+<details class="sv"><summary><span class="n">08</span><span class="t">Préparation pour les marketplaces</span><span class="p">0,08 € / unité</span></summary><div class="sv-b"><div><p>Vos envois vers Amazon FBA et les autres plateformes, aux normes : étiquettes, cartons, rendez-vous de livraison.</p><ul class="checks"><li>Étiquetage FNSKU et codes-barres</li><li>Mise en carton aux normes de la plateforme</li><li>Préparation des envois</li></ul></div><div class="prl"><div><span>Étiquetage</span><b>0,08 € / unité</b></div><div><span>Cartons et palettes</span><b>grille B2B</b></div></div></div></details>
+</div></div>
+<div class="grp" id="g3"><div class="grp-h"><h3>Services en plus</h3><p>Ce qui vous fait gagner du temps au-delà de la logistique.</p></div><div class="svl">
+<details class="sv"><summary><span class="n">09</span><span class="t">SAV délégué</span><span class="p">dès 300 € / mois</span></summary><div class="sv-b"><div><p>Vos clients reçoivent une réponse rapide, en français, par une équipe qui voit directement le stock et le suivi des colis.</p><ul class="checks"><li>Réponses aux mails et messages</li><li>Gestion des litiges de livraison</li><li>Lien direct avec l&#x27;entrepôt</li></ul></div><div class="prl"><div><span>Forfait mensuel</span><b>dès 300 € / mois</b></div><div><span>Au ticket traité</span><b>1,50 € / ticket</b></div></div></div></details>
+<details class="sv"><summary><span class="n">10</span><span class="t">Packaging et consommables</span><span class="p">sur devis</span></summary><div class="sv-b"><div><p>Cartons, pochettes, papier de soie et packaging personnalisé à votre marque, fournis par nos partenaires et refacturés à prix serré.</p><ul class="checks"><li>Packaging standard ou personnalisé</li><li>Stock de consommables géré pour vous</li></ul></div><div class="prl"><div><span>Packaging</span><b>sur devis</b></div></div></div></details>
+<details class="sv"><summary><span class="n">11</span><span class="t">Contrôle qualité et photos</span><span class="p">0,10 € / unité</span></summary><div class="sv-b"><div><p>Vérification d&#x27;un arrivage avant sa mise en vente, photos produits simples pour vos fiches ou vos litiges.</p><ul class="checks"><li>Contrôle à l&#x27;unité ou par échantillon</li><li>Rapport avec photos</li></ul></div><div class="prl"><div><span>Contrôle qualité</span><b>0,10 € / unité</b></div><div><span>Photos produit</span><b>5 € / référence</b></div></div></div></details>
+</div></div>
+<div class="grp" id="g4"><div class="grp-h"><h3>Pros et commerçants de Caen</h3><p>Des services simples pour les entreprises de l&#x27;agglomération caennaise, sur rendez-vous.</p></div><div class="svl">
+<details class="sv"><summary><span class="n">12</span><span class="t">Expédition à la demande</span><span class="p">1,49 € / colis</span></summary><div class="sv-b"><div><p>Déposez votre colis à l&#x27;entrepôt : on l&#x27;emballe, on crée l&#x27;étiquette et on le remet au transporteur. Plus besoin de passer au bureau de poste.</p><ul class="checks"><li>Emballage et étiquette inclus</li><li>Prix transport négocié</li><li>Dépôt sur rendez-vous ou WhatsApp</li></ul></div><div class="prl"><div><span>Frais de service</span><b>1,49 € / colis</b></div><div><span>Dès 20 colis par mois</span><b>0,99 € / colis</b></div><div><span>Transport</span><b>prix négocié</b></div></div></div></details>
+<details class="sv"><summary><span class="n">13</span><span class="t">Emballage d&#x27;objets fragiles et de valeur</span><span class="p">4,90 €</span></summary><div class="sv-b"><div><p>Emballage sur mesure pour les objets qu&#x27;on n&#x27;ose pas emballer soi-même : œuvres, antiquités, lots de ventes aux enchères.</p><ul class="checks"><li>Double carton, calage sur mesure</li><li>Assurance selon la valeur déclarée</li></ul></div><div class="prl"><div><span>Petit objet</span><b>4,90 €</b></div><div><span>Objet moyen</span><b>9,90 €</b></div><div><span>Grand objet</span><b>sur devis</b></div></div></div></details>
+<details class="sv"><summary><span class="n">14</span><span class="t">Stockage tampon et réception de colis</span><span class="p">grille stockage</span></summary><div class="sv-b"><div><p>Stock saisonnier ou surplus qui encombre votre boutique, et réception de vos colis si vous êtes souvent absent.</p><ul class="checks"><li>Notification WhatsApp à chaque colis reçu</li><li>7 jours de garde offerts</li></ul></div><div class="prl"><div><span>Stockage</span><b>grille stockage</b></div><div><span>Réception d&#x27;un colis</span><b>0,90 € / colis</b></div></div></div></details>
+</div></div>
+<div class="grp" id="g5"><div class="grp-h"><h3>Manutention sur site</h3><p>On vient chez vous, à Caen et autour, avec un prix fixe connu à l&#x27;avance, moins cher qu&#x27;un intérimaire et sans délai d&#x27;agence.</p></div><div class="svl">
+<details class="sv"><summary><span class="n">15</span><span class="t">Manutention à la demi-journée ou à la journée</span><span class="p">75 €</span></summary><div class="sv-b"><div><p>Chargement et déchargement, mise en rayon, rangement de réserve, déplacement de stock dans vos locaux.</p><ul class="checks"><li>Un manutentionnaire expérimenté en logistique</li><li>Petit matériel fourni (diable, cutter, film, gants)</li><li>Prix fixe, sans frais d&#x27;agence</li></ul></div><div class="prl"><div><span>Demi-journée (4 h)</span><b>75 €</b></div><div><span>Journée (7 h)</span><b>129 €</b></div><div><span>Heure supplémentaire</span><b>21 € / h</b></div></div></div></details>
+<details class="sv"><summary><span class="n">16</span><span class="t">Dépotage de conteneurs</span><span class="p">139 €</span></summary><div class="sv-b"><div><p>Vidage de votre conteneur ou de votre camion, tri par référence, comptage et rapport avec photos.</p><ul class="checks"><li>Comptage et rapport photo inclus</li><li>Palettisation sur vos palettes</li><li>Chariot élévateur fourni par vous si besoin</li></ul></div><div class="prl"><div><span>20 pieds, cartons en vrac</span><b>139 €</b></div><div><span>40 pieds, cartons en vrac</span><b>229 €</b></div><div><span>20 / 40 pieds palettisé</span><b>69 € / 99 €</b></div><div><span>Filmage d&#x27;une palette</span><b>6 €</b></div><div><span>Tri fin et étiquetage</span><b>+ 0,05 € / carton</b></div></div></div></details>
+<details class="sv"><summary><span class="n">17</span><span class="t">Dispatch et éclatement</span><span class="p">89 €</span></summary><div class="sv-b"><div><p>Un arrivage réparti entre vos magasins, vos points de vente ou vos clients : lots, colis et étiquettes préparés par destination.</p><ul class="checks"><li>Préparation par destination</li><li>Bons de livraison et étiquettes</li><li>Contrôle des quantités</li></ul></div><div class="prl"><div><span>Demi-journée</span><b>89 €</b></div><div><span>Journée</span><b>149 €</b></div></div></div></details>
+<details class="sv"><summary><span class="n">18</span><span class="t">Inventaire, réorganisation et événementiel</span><span class="p">75 €</span></summary><div class="sv-b"><div><p>Comptage de stock, rangement de réserve, mise en place d&#x27;emplacements, montage et démontage de salons ou d&#x27;événements.</p><ul class="checks"><li>Rapport de comptage inclus</li><li>Soir, samedi, jour férié : + 25 %</li><li>Dimanche : + 50 %</li></ul></div><div class="prl"><div><span>Demi-journée</span><b>75 €</b></div><div><span>Journée</span><b>129 €</b></div></div></div></details>
+</div></div>
+    <p class="cond">Manutention sur site : minimum une demi-journée, déplacement inclus dans un rayon de 20 km autour de Caen. Intervention assurée par une personne, plus de bras sur devis. Annulation moins de 24 h avant : 50 % du forfait.</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="sec-head"><div class="kicker">Comment ça marche</div><h2>Opérationnel en 48 heures.</h2><p class="lede">Pas de logiciel à installer, pas de contrat de 12 mois imposé.</p></div>
+    <div class="steps rail" id="r-steps" style="--n:5">
+      <div class="step"><span class="tag-s">ÉTAPE 1</span><h3>On échange</h3><p>Produits, volumes, destinations, emballage souhaité. Sur WhatsApp ou par appel.</p></div>
+      <div class="step"><span class="tag-s">ÉTAPE 2</span><h3>On se connecte</h3><p>Accès collaborateur à votre boutique (Shopify, TikTok Shop) et à votre compte d'expédition.</p></div>
+      <div class="step"><span class="tag-s">ÉTAPE 3</span><h3>Vous envoyez le stock</h3><p>On compte, on contrôle, on range. Disponible sous 24 à 48 h.</p></div>
+      <div class="step"><span class="tag-s">ÉTAPE 4</span><h3>On expédie</h3><p>Chaque commande passée avant 14 h part le jour même.</p></div>
+      <div class="step"><span class="tag-s">ÉTAPE 5</span><h3>On gère les retours</h3><p>Contrôle, remise en stock, photo si abîmé.</p></div>
+    </div>
+    <div class="dots" data-for="r-steps"></div>
+  </div>
+</section>
+
+<section class="tight">
+  <div class="wrap ex">
+    <div>
+      <div class="sec-head"><div class="kicker">Exemple concret</div><h2>500 commandes par mois.</h2><p class="lede">Une marque avec 2 palettes de stock et 5 % de retours. Prix HT, hors transport refacturé au prix négocié.</p></div>
+      <table class="price">
+        <tbody>
+          <tr><td>Préparation<small>500 × 0,79 €</small></td><td class="v">395,00 €</td></tr>
+          <tr><td>Emballage standard<small>500 × 0,30 €</small></td><td class="v">150,00 €</td></tr>
+          <tr><td>Stockage<small>2 palettes × 14 €</small></td><td class="v">28,00 €</td></tr>
+          <tr><td>Retours<small>25 × 2 €</small></td><td class="v">50,00 €</td></tr>
+          <tr><td>Frais fixes, abonnement, engagement</td><td class="v">0,00 €</td></tr>
+          <tr class="sum"><td>Total mensuel<small>soit environ 1,25 € par commande</small></td><td class="v">623,00 €</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="time"><span class="mono" style="color:var(--accent)">ET VOTRE TEMPS ?</span><b>25 h</b><p>À 3 minutes par colis, 500 commandes représentent environ 25 heures par mois. Plus de trois journées de travail rendues à votre marque, chaque mois.</p></div>
+  </div>
+</section>
+
+<section class="dark">
+  <div class="wrap">
+    <div class="sec-head"><div class="kicker">Nos engagements</div><h2>Ce que vous pouvez attendre de nous.</h2></div>
+    <div class="eng rail" id="r-eng">
+      <div><i></i><b>Départ le jour même</b><p>Toute commande reçue avant 14 h est préparée et remise au transporteur le jour même.</p></div>
+      <div><i></i><b>Transparence totale</b><p>Une facture mensuelle détaillée ligne par ligne. Le transport au prix payé, sans marge.</p></div>
+      <div><i></i><b>Votre stock, suivi</b><p>Comptage à chaque réception, inventaire tournant, photos au moindre écart.</p></div>
+      <div><i></i><b>Une réponse humaine</b><p>Un interlocuteur sur WhatsApp, en français, 7 jours sur 7.</p></div>
+      <div><i></i><b>Liberté</b><p>Sans engagement de durée. Vous restez parce que le service vous convient.</p></div>
+    </div>
+    <div class="dots" data-for="r-eng"></div>
+  </div>
+</section>
+
+<section id="tarifs">
+  <div class="wrap">
+    <div class="sec-head"><div class="kicker">Tarifs HT · décembre 2026</div><h2>Grille tarifaire complète.</h2><p class="lede">Sans frais fixes, sans minimum de volume et sans engagement de durée.</p></div>
+    <table class="price">
+      <thead><tr><th>Service</th><th style="text-align:right">Prix HT</th></tr></thead>
+      <tbody>
+        <tr><td>Préparation de commande<small>2 à 3 articles inclus</small></td><td class="v">0,79 €</td></tr>
+        <tr><td>Article supplémentaire</td><td class="v">0,10 €</td></tr>
+        <tr><td>Emballage standard / votre emballage</td><td class="v">0,10–0,50 € / offert</td></tr>
+        <tr><td>Transport</td><td class="v">prix négocié, sans marge</td></tr>
+        <tr><td>Première réception de stock</td><td class="v">offerte</td></tr>
+        <tr><td>Réception suivante</td><td class="v">0,50 € / carton</td></tr>
+        <tr><td>Stockage bac 26 L / palette</td><td class="v">2 € / 14 € par mois</td></tr>
+        <tr><td>Retour contrôlé et remis en stock</td><td class="v">2 €</td></tr>
+        <tr><td>Kitting</td><td class="v">dès 0,25 € / kit</td></tr>
+        <tr><td>Carton B2B mono / multi-références</td><td class="v">1,50 € / 2,20 €</td></tr>
+        <tr><td>Préparation et filmage palette</td><td class="v">12 €</td></tr>
+        <tr><td>Cross-docking (entrée et sortie)</td><td class="v">0,90 € / carton</td></tr>
+        <tr><td>Étiquetage FNSKU / code-barres</td><td class="v">0,08 € / unité</td></tr>
+        <tr><td>SAV délégué</td><td class="v">dès 300 € / mois · 1,50 € / ticket</td></tr>
+        <tr><td>Contrôle qualité / photos produit</td><td class="v">0,10 € / unité · 5 € / réf.</td></tr>
+        <tr><td>Expédition à la demande (pros)</td><td class="v">1,49 € / colis · 0,99 € dès 20</td></tr>
+        <tr><td>Emballage objet fragile</td><td class="v">4,90 € / 9,90 € / devis</td></tr>
+        <tr><td>Réception de colis pour pros</td><td class="v">0,90 € / colis</td></tr>
+        <tr><td>Manutention sur site (1 personne)</td><td class="v">75 € ½ j · 129 € j</td></tr>
+        <tr><td>Dépotage conteneur 20 / 40 pieds en vrac</td><td class="v">139 € / 229 €</td></tr>
+        <tr><td>Dépotage conteneur palettisé 20 / 40 pieds</td><td class="v">69 € / 99 €</td></tr>
+        <tr><td>Dispatch et éclatement</td><td class="v">89 € ½ j · 149 € j</td></tr>
+      </tbody>
+    </table>
+    <ul class="conds">
+      <li>Facturation mensuelle, payable sous 15 jours à réception.</li>
+      <li>Provision transport versée avant le premier envoi, puis rechargée selon vos volumes.</li>
+      <li>Stock sans mouvement depuis plus de 3 mois : stockage facturé selon la grille.</li>
+      <li>Produits non acceptés : dangereux, sous température dirigée, contrefaçons, armes.</li>
+      <li>Volumes importants ou besoins spécifiques : tarif sur devis.</li>
+    </ul>
+    <div class="ref"><div><b>Parrainage</b><p style="color:var(--muted);margin-top:4px">Chaque marque que vous nous recommandez et qui nous rejoint vous fait bénéficier d'une réduction sur votre facture.</p></div><a class="btn btn-line" href="contact.html#logistique">Recommander une marque <span class="arr">→</span></a></div>
+  </div>
+</section>
+
+<section class="cta-band">
+  <div class="wrap">
+    <h2>Parlons de vos commandes.</h2>
+    <div class="ctas"><a class="btn btn-primary" href="contact.html#logistique">Demander un devis <span class="arr">→</span></a><a class="btn btn-ghost" href="https://wa.me/33775758121" target="_blank" rel="noopener">WhatsApp</a></div>
+  </div>
+</section>
+
+</main>
+<footer>
+  <div class="wrap">
+    <div>
+      <a class="logo" href="index.html"><span>centr<span class="dot">.</span></span><small>supply</small></a>
+      <p style="margin-top:14px;max-width:36ch">Logistique, import-export et bientôt transport dernier kilomètre. De l'approvisionnement à la livraison, un seul partenaire.</p>
+    </div>
+    <div><h4>Services</h4><ul><li><a href="logistique.html">Logistique e-commerce</a></li><li><a href="logistique.html#services">B2B et manutention</a></li><li><a href="import-export.html">Import-export</a></li><li><a href="index.html#transport">Transport dernier km</a></li><li><a href="catalogue.html">Catalogue pro</a></li></ul></div>
+    <div><h4>Entreprise</h4><ul><li><a href="index.html#groupe">Vision CENTR Group</a></li><li><a href="logistique.html#tarifs">Tarifs</a></li><li><a href="contact.html">Contact</a></li><li><a href="https://catalogue-centr.vercel.app" target="_blank" rel="noopener">Simulateur catalogue ↗</a></li></ul></div>
+    <div><h4>Contact</h4><ul><li>+33 7 75 75 81 21</li><li>contact@centrsupply.com</li><li>Colombelles (Caen), sur rendez-vous</li></ul></div>
+    <div class="legal"><span>© 2026 Centr Supply, marque de SAS ECOM CENTR · RCS Paris 990 905 879 · membre de CENTR Group</span><span>Mentions légales · Confidentialité</span></div>
+  </div>
+</footer>
+<nav class="mbar" aria-label="Actions rapides">
+  <a class="btn btn-ghost wa" href="https://wa.me/33775758121" target="_blank" rel="noopener">WhatsApp</a>
+  <a class="btn btn-ghost" href="logistique.html#tarifs">Tarifs</a>
+  <a class="btn btn-primary" href="contact.html">Devis</a>
+</nav>
+<script src="app.js"></script>
+</body>
+</html>
