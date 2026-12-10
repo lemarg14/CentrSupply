@@ -42,8 +42,10 @@ document.querySelectorAll('form[data-brief]').forEach(form => {
     const name = form.querySelector('[name="nom"]');
     if (name && !name.value.trim()) { out.textContent = 'Indiquez votre nom et votre société pour préparer la demande.'; name.focus(); return; }
     const lines = [`Bonjour CENTR,`, ``, `Demande : ${form.dataset.brief}`];
-    const needs = [...form.querySelectorAll('.chips input:checked')].map(i => i.value);
-    if (needs.length) lines.push(`Besoin : ${needs.join(', ')}`);
+    form.querySelectorAll('.chips').forEach(c => {
+      const v = [...c.querySelectorAll('input:checked')].map(i => i.value);
+      if (v.length) lines.push(`${c.dataset.k || 'Besoin'} : ${v.join(', ')}`);
+    });
     form.querySelectorAll('[data-k]').forEach(f => { if (f.value.trim()) lines.push(`${f.dataset.k} : ${f.value.trim()}`); });
     const txt = lines.join('\n');
     const url = 'https://wa.me/' + WA + '?text=' + encodeURIComponent(txt);
@@ -97,6 +99,93 @@ if (feed && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
     const c = document.getElementById('feed-n'); if (c) c.textContent = (++n) + ' commandes';
   }, 2600);
 }
+
+/* transport evaluation summary */
+const trf = document.getElementById('f-tr');
+if (trf) {
+  const g = id => document.getElementById(id);
+  const chk = k => [...trf.querySelectorAll(`.chips[data-k="${k}"] input:checked`)].map(i => i.value);
+  const upd = () => {
+    const pal = +g('tr-pal').value || 0, colis = +g('tr-colis').value || 0, w = g('tr-w').selectedIndex;
+    const cons = chk('Contraintes'), need = chk('Type de besoin');
+    let veh = 'Véhicule léger, petits colis';
+    if (pal >= 4 || w === 3) veh = 'Porteur avec hayon';
+    else if (pal >= 1 || w === 2) veh = 'Utilitaire 12 à 20 m³';
+    else if (colis > 15 || w === 1) veh = 'Utilitaire léger';
+    if (cons.includes('Hayon nécessaire') && !/hayon/.test(veh)) veh += ' + hayon';
+    g('s-veh').textContent = veh; g('tr-prof').value = veh;
+    g('s-need').textContent = need.join(', ') || 'À préciser';
+    const a = g('tr-from').value.trim(), b = g('tr-to').value.trim();
+    g('s-route').textContent = a || b ? `${a || '?'} → ${b || '?'}` : 'À préciser';
+    g('s-freq').textContent = g('tr-freq').value;
+    const vol = []; if (colis) vol.push(colis + ' colis'); if (pal) vol.push(pal + ' palette' + (pal > 1 ? 's' : '')); vol.push(g('tr-w').value.toLowerCase());
+    g('s-vol').textContent = colis || pal ? vol.join(' · ') : g('tr-w').value;
+    g('s-cons').textContent = cons.join(', ') || 'Aucune';
+  };
+  trf.addEventListener('input', upd); trf.addEventListener('change', upd); upd();
+}
+
+/* globe: Normandie → the world */
+document.querySelectorAll('canvas.globe').forEach(cv => {
+  const ctx = cv.getContext('2d'); if (!ctx) return;
+  const D = Math.PI / 180, HOME = [49.19, -0.31];
+  const CITIES = [[31.2,121.5],[22.5,114.1],[41.0,29.0],[25.2,55.3],[33.6,-7.6],[40.7,-74.0],[-23.5,-46.6],[6.5,3.4],[19.1,72.9],[1.35,103.8],[35.7,139.7],[-33.9,151.2],[45.5,-73.6],[34.0,-118.2],[52.5,13.4],[40.4,-3.7],[-26.2,28.0],[19.4,-99.1]];
+  const N = 1100, pts = [];
+  for (let i = 0; i < N; i++) { const y = 1 - (i + .5) * 2 / N, r = Math.sqrt(1 - y * y), th = i * 2.39996; pts.push([Math.asin(y) / D, Math.atan2(Math.sin(th) * r, Math.cos(th) * r) / D]); }
+  const slerp = (a, b, t) => {
+    const la1 = a[0] * D, lo1 = a[1] * D, la2 = b[0] * D, lo2 = b[1] * D;
+    const v1 = [Math.cos(la1) * Math.cos(lo1), Math.cos(la1) * Math.sin(lo1), Math.sin(la1)], v2 = [Math.cos(la2) * Math.cos(lo2), Math.cos(la2) * Math.sin(lo2), Math.sin(la2)];
+    const dot = Math.min(1, v1[0] * v2[0] + v1[1] * v2[1] + v1[2] * v2[2]), om = Math.acos(dot) || 1e-6;
+    const k1 = Math.sin((1 - t) * om) / Math.sin(om), k2 = Math.sin(t * om) / Math.sin(om);
+    const v = [k1 * v1[0] + k2 * v2[0], k1 * v1[1] + k2 * v2[1], k1 * v1[2] + k2 * v2[2]];
+    return [Math.atan2(v[2], Math.hypot(v[0], v[1])) / D, Math.atan2(v[1], v[0]) / D];
+  };
+  const arcs = CITIES.map(c => Array.from({ length: 49 }, (_, i) => slerp(HOME, c, i / 48)));
+  let W = 0, H = 0, dpr = 1, rot = -20;
+  const size = () => { const r = cv.getBoundingClientRect(); dpr = Math.min(2, devicePixelRatio || 1); W = r.width; H = r.height; cv.width = W * dpr; cv.height = H * dpr; };
+  const ro = new ResizeObserver(() => { size(); draw(performance.now()); }); ro.observe(cv);
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const proj = (lat, lon, R, cx, cy, lift) => {
+    const p = lat * D, l = (lon - rot) * D, t = 28 * D;
+    const cosc = Math.sin(t) * Math.sin(p) + Math.cos(t) * Math.cos(p) * Math.cos(l);
+    const k = R * (lift || 1);
+    return [cx + k * Math.cos(p) * Math.sin(l), cy - k * (Math.cos(t) * Math.sin(p) - Math.sin(t) * Math.cos(p) * Math.cos(l)), cosc];
+  };
+  function draw(now) {
+    if (!W) return;
+    const cs = getComputedStyle(cv), ink = cs.getPropertyValue('--ink').trim() || '#0E1410', lime = cs.getPropertyValue('--lime').trim() || '#D7FF3B', acc = cs.getPropertyValue('--accent').trim() || lime;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, W, H);
+    const R = Math.min(W, H) * .42, cx = W / 2, cy = H / 2;
+    const g = ctx.createRadialGradient(cx - R * .3, cy - R * .4, R * .1, cx, cy, R);
+    g.addColorStop(0, 'rgba(255,255,255,.10)'); g.addColorStop(1, 'rgba(0,0,0,.06)');
+    ctx.fillStyle = g; ctx.beginPath(); ctx.arc(cx, cy, R, 0, 7); ctx.fill();
+    ctx.strokeStyle = ink; ctx.globalAlpha = .12; ctx.lineWidth = 1; ctx.stroke(); ctx.globalAlpha = 1;
+    ctx.fillStyle = ink;
+    for (const [la, lo] of pts) { const [x, y, c] = proj(la, lo, R, cx, cy); if (c > 0) { ctx.globalAlpha = .08 + c * .28; ctx.fillRect(x - .9, y - .9, 1.8, 1.8); } }
+    ctx.globalAlpha = 1;
+    const t = (now / 2600) % 1;
+    arcs.forEach((a, ai) => {
+      ctx.beginPath(); let on = false;
+      a.forEach(([la, lo], i) => { const lift = 1 + .16 * Math.sin(Math.PI * i / 48); const [x, y, c] = proj(la, lo, R, cx, cy, lift); if (c > -.05) { on ? ctx.lineTo(x, y) : ctx.moveTo(x, y); on = true; } else on = false; });
+      ctx.strokeStyle = acc; ctx.globalAlpha = .55; ctx.lineWidth = 1.4; ctx.stroke(); ctx.globalAlpha = 1;
+      const k = (t + ai / arcs.length) % 1, idx = Math.floor(k * 48), [la, lo] = a[idx];
+      const [x, y, c] = proj(la, lo, R, cx, cy, 1 + .16 * Math.sin(Math.PI * idx / 48));
+      if (c > 0) { ctx.fillStyle = lime; ctx.beginPath(); ctx.arc(x, y, 2.6, 0, 7); ctx.fill(); }
+      const e = a[48], [ex, ey, ec] = proj(e[0], e[1], R, cx, cy);
+      if (ec > 0) { ctx.fillStyle = ink; ctx.globalAlpha = .75; ctx.beginPath(); ctx.arc(ex, ey, 2.4, 0, 7); ctx.fill(); ctx.globalAlpha = 1; }
+    });
+    const [hx, hy, hc] = proj(HOME[0], HOME[1], R, cx, cy);
+    if (hc > 0) {
+      const pulse = (now / 1400) % 1;
+      ctx.strokeStyle = lime; ctx.globalAlpha = 1 - pulse; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(hx, hy, 5 + pulse * 16, 0, 7); ctx.stroke(); ctx.globalAlpha = 1;
+      ctx.fillStyle = lime; ctx.beginPath(); ctx.arc(hx, hy, 5, 0, 7); ctx.fill();
+      ctx.strokeStyle = ink; ctx.lineWidth = 1.5; ctx.stroke();
+    }
+  }
+  size();
+  if (still) { rot = 10; draw(0); }
+  else { const loop = now => { rot = -35 + Math.sin(now / 9000) * 70; draw(now); requestAnimationFrame(loop); }; requestAnimationFrame(loop); }
+});
 
 /* gallery arrows */
 document.querySelectorAll('[data-gal]').forEach(b => b.addEventListener('click', () => {

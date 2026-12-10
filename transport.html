@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Transport · Centr</title>
+<meta name="claude:search" content="Page Transport de Centr : formulaire d'évaluation d'une demande de transport (enlèvement, navette, livraison locale, palettes) avec un récapitulatif qui estime le véhicule adapté, services prévus et questions fréquentes.">
+<meta name="description" content="Bientôt : enlèvement de colis, navettes et livraison locale depuis la Normandie. Pré-enregistrez votre besoin de transport.">
+<meta name="theme-color" content="#F8FBF4" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0A0C09" media="(prefers-color-scheme: dark)">
+<script>try{var t=localStorage.getItem("centr-theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=Onest:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="nav">
+  <div class="main">
+    <a class="logo" href="index.html" aria-label="Centr, accueil"><span>Centr<span class="dot">.</span></span></a>
+    <ul class="nav-links"><li><a href="logistique.html">Logistique</a></li><li><a href="import-export.html">Import-export</a></li><li><a href="transport.html" aria-current="page">Transport<span class="soon">Bientôt</span></a></li><li><a href="catalogue.html">Catalogue pro</a></li><li><a href="contact.html">Contact</a></li></ul>
+    <div class="nav-right">
+      <button class="theme-btn" id="theme-btn" type="button" aria-label="Changer de thème (clair ou nuit)"><svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg></button>
+      <a class="btn btn-primary" href="contact.html">Devis en 2 min</a>
+      <button class="menu-btn" id="menu-btn" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Ouvrir le menu"><span></span></button>
+    </div>
+  </div>
+  <div class="mobile-menu" id="mobile-menu" hidden><div class="wrap"><ul><li><a href="index.html">Accueil</a></li><li><a href="logistique.html">Logistique</a></li><li><a href="import-export.html">Import-export</a></li><li><a href="transport.html" aria-current="page">Transport<span class="soon">Bientôt</span></a></li><li><a href="catalogue.html">Catalogue pro</a></li><li><a href="contact.html">Contact</a></li></ul></div></div>
+</header>
+<main>
+<style>
+.tr-form{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,.65fr);gap:24px;align-items:start}
+.tr-form form.brief{gap:20px}
+.fs{display:grid;gap:14px;padding-bottom:20px;border-bottom:1px solid var(--line)}
+.fs:last-of-type{border-bottom:0;padding-bottom:0}
+.fs h3{font-size:1.1rem;display:flex;align-items:center;gap:10px}
+.fs h3 span{width:26px;height:26px;border-radius:8px;background:var(--lime);color:var(--on-lime);display:grid;place-items:center;font-size:.8rem;font-family:var(--body)}
+.f-row3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.sum{position:sticky;top:96px;padding:24px;display:grid;gap:14px}
+.sum h3{font-size:1.15rem}
+.sum .veh{background:var(--lime);color:var(--on-lime);border-radius:16px;padding:16px;display:grid;gap:4px}
+.sum .veh small{font-size:.78rem;font-weight:600;opacity:.75}
+.sum .veh b{font-family:var(--display);font-size:1.3rem;letter-spacing:-.02em;line-height:1.15}
+.sum dl{margin:0;display:grid;gap:0}
+.sum dl div{display:flex;justify-content:space-between;gap:14px;padding:9px 0;border-bottom:1px solid var(--line);font-size:.9rem}
+.sum dt{color:var(--muted)}
+.sum dd{margin:0;font-weight:600;text-align:right;overflow-wrap:anywhere}
+.sum .fine{font-size:.8rem;color:var(--muted)}
+.svc3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.svc3 .card .ic{width:44px;height:44px;border-radius:14px;background:var(--lime);display:grid;place-items:center;color:var(--on-lime)}
+.svc3 .card .ic svg{width:22px;height:22px}
+.status{display:inline-flex;align-items:center;gap:8px;font-size:.86rem;font-weight:600;padding:7px 12px;border-radius:999px;background:var(--accent-soft);justify-self:start}
+.status::before{content:"";width:8px;height:8px;border-radius:50%;background:#F5A524}
+@media (max-width:1000px){.tr-form{grid-template-columns:1fr}.sum{position:static}.svc3{grid-template-columns:1fr}}
+@media (max-width:734px){.f-row3{grid-template-columns:1fr 1fr}}
+</style>
+
+<section class="phero">
+  <div class="wrap" style="grid-template-columns:minmax(0,1fr)">
+    <div class="phero-copy" style="max-width:780px;margin:0 auto;text-align:center;justify-items:center">
+      <span class="crumb"><a href="index.html">Accueil</a> / Transport</span>
+      <h1>Vos colis enlevés, <em>livrés, suivis.</em></h1>
+      <p class="lede" style="margin-inline:auto">Centr. prépare son activité transport depuis la Normandie : enlèvement chez vous, navettes vers les entrepôts et les hubs transporteurs, livraison locale. Le service n'est pas encore ouvert. Pré-enregistrez votre besoin : vous serez prévenu en premier et servi en priorité à l'ouverture.</p>
+      <span class="status soon">Lancement prochain · pré-inscriptions ouvertes</span>
+      <div class="ctas" style="justify-content:center"><a class="btn btn-primary" href="#evaluer">Pré-enregistrer mon besoin</a><a class="btn btn-ghost" href="logistique.html">Voir la logistique</a></div>
+    </div>
+  </div>
+</section>
+
+<section class="tight">
+  <div class="wrap">
+    <div class="svc3">
+      <div class="card"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7l9-4 9 4-9 4-9-4z"/><path d="M3 7v10l9 4 9-4V7"/><path d="M12 11v10"/></svg></span><h3>Enlèvement chez vous</h3><p>On passe récupérer vos colis à votre boutique, votre atelier ou votre entrepôt, et on les dépose chez le transporteur ou à notre entrepôt.</p></div>
+      <div class="card"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 17h12M4 17a2 2 0 1 0 4 0M12 17a2 2 0 1 0 4 0"/><path d="M2 6h12v11M14 10h4l3 3v4h-3"/></svg></span><h3>Navettes régulières</h3><p>Des allers-retours planifiés entre vos sites, nos entrepôts et les hubs des transporteurs, chaque jour ou chaque semaine.</p></div>
+      <div class="card"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg></span><h3>Livraison locale</h3><p>Livraison de colis et de palettes en Normandie, puis au-delà. Pour le reste du monde, nos transporteurs partenaires prennent le relais.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="tight" id="evaluer">
+  <div class="wrap">
+    <div class="sec-head"><span class="kicker">Pré-enregistrement</span><h2>Dites-nous quoi, d'où, vers où.</h2><p class="lede">Deux minutes suffisent. Votre besoin nous aide à préparer les tournées, et on vous recontacte dès l'ouverture du service.</p></div>
+    <div class="tr-form">
+      <form class="brief" id="f-tr" data-brief="Transport" novalidate>
+        <div class="fs">
+          <h3><span>1</span>Votre besoin</h3>
+          <div class="chips" data-k="Type de besoin" aria-label="Type de besoin">
+            <label><input type="checkbox" value="Enlèvement de colis" checked><span>Enlèvement de colis</span></label>
+            <label><input type="checkbox" value="Navette régulière"><span>Navette régulière</span></label>
+            <label><input type="checkbox" value="Livraison locale"><span>Livraison locale</span></label>
+            <label><input type="checkbox" value="Palettes"><span>Palettes</span></label>
+            <label><input type="checkbox" value="Course urgente"><span>Course urgente</span></label>
+          </div>
+          <div class="f-row">
+            <div class="f"><label for="tr-nom">Nom & société</label><input id="tr-nom" name="nom" data-k="Nom & société" placeholder="Marie Dupont · Maison D." autocomplete="organization"></div>
+            <div class="f"><label for="tr-contact">Téléphone ou e-mail</label><input id="tr-contact" data-k="Contact" placeholder="Pour vous prévenir à l'ouverture" autocomplete="tel"></div>
+          </div>
+          <div class="f-row">
+            <div class="f"><label for="tr-ville">Votre ville</label><input id="tr-ville" data-k="Ville" placeholder="Ex. Caen, Rouen, Lisieux" autocomplete="address-level2"></div>
+            <div class="f"><label for="tr-freq">Fréquence</label><select id="tr-freq" data-k="Fréquence"><option>Ponctuel</option><option>Chaque semaine</option><option>Plusieurs fois par semaine</option><option>Tous les jours</option></select></div>
+          </div>
+        </div>
+        <div class="fs">
+          <h3><span>2</span>Trajet</h3>
+          <div class="f-row">
+            <div class="f"><label for="tr-from">Départ (ville ou code postal)</label><input id="tr-from" data-k="Départ" placeholder="Ex. Caen 14000" autocomplete="address-level2"></div>
+            <div class="f"><label for="tr-to">Arrivée</label><input id="tr-to" data-k="Arrivée" placeholder="Ex. Rouen, ou hub Mondial Relay"></div>
+          </div>
+          <div class="f-row">
+            <div class="f"><label for="tr-date">Date ou créneau souhaité</label><input id="tr-date" data-k="Créneau" placeholder="Ex. mardi matin, ou dès janvier"></div>
+            <div class="f"><label for="tr-hours">Horaires d'accès</label><input id="tr-hours" data-k="Horaires" placeholder="Ex. 9 h – 17 h"></div>
+          </div>
+        </div>
+        <div class="fs">
+          <h3><span>3</span>Marchandise</h3>
+          <div class="f-row3">
+            <div class="f"><label for="tr-colis">Nombre de colis</label><input id="tr-colis" type="number" min="0" inputmode="numeric" data-k="Colis" placeholder="Ex. 25"></div>
+            <div class="f"><label for="tr-pal">Palettes</label><input id="tr-pal" type="number" min="0" inputmode="numeric" data-k="Palettes" placeholder="0"></div>
+            <div class="f"><label for="tr-w">Poids total</label><select id="tr-w" data-k="Poids total"><option>Moins de 30 kg</option><option>30 à 150 kg</option><option>150 à 500 kg</option><option>Plus de 500 kg</option></select></div>
+          </div>
+          <div class="f"><label for="tr-dim">Plus gros colis (dimensions)</label><input id="tr-dim" data-k="Plus gros colis" placeholder="Ex. 60 × 40 × 40 cm"></div>
+          <div class="chips" data-k="Contraintes" aria-label="Contraintes">
+            <label><input type="checkbox" value="Fragile"><span>Fragile</span></label>
+            <label><input type="checkbox" value="Hayon nécessaire"><span>Hayon nécessaire</span></label>
+            <label><input type="checkbox" value="Étage sans ascenseur"><span>Étage sans ascenseur</span></label>
+            <label><input type="checkbox" value="Contre-remboursement"><span>Contre-remboursement</span></label>
+            <label><input type="checkbox" value="Valeur élevée"><span>Valeur élevée</span></label>
+          </div>
+          <div class="f"><label for="tr-msg">Précisions</label><textarea id="tr-msg" data-k="Précisions" placeholder="Type de marchandise, accès, interlocuteur sur place…"></textarea></div>
+          <input type="hidden" id="tr-prof" data-k="Véhicule estimé">
+        </div>
+        <button class="btn btn-primary" type="submit">Pré-enregistrer mon besoin</button>
+        <p class="form-out" aria-live="polite">Votre besoin s'ouvre dans WhatsApp, prêt à envoyer. Sans engagement : vous serez parmi les premiers contactés au lancement du service.</p>
+      </form>
+
+      <aside class="sum glass" aria-live="polite">
+        <h3>Récapitulatif</h3>
+        <div class="veh"><small>Véhicule estimé</small><b id="s-veh">Véhicule léger</b></div>
+        <dl>
+          <div><dt>Besoin</dt><dd id="s-need">Enlèvement de colis</dd></div>
+          <div><dt>Trajet</dt><dd id="s-route">À préciser</dd></div>
+          <div><dt>Fréquence</dt><dd id="s-freq">Ponctuel</dd></div>
+          <div><dt>Volume</dt><dd id="s-vol">À préciser</dd></div>
+          <div><dt>Contraintes</dt><dd id="s-cons">Aucune</dd></div>
+        </dl>
+        <p class="fine">Estimation indicative pour préparer les tournées. Le service n'est pas encore ouvert.</p>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<section class="tight">
+  <div class="wrap">
+    <div class="sec-head"><span class="kicker">Comment ça se passe</span><h2>De votre pré-enregistrement au premier enlèvement.</h2></div>
+    <div class="steps rail" id="r-trs" style="--n:4">
+      <div class="step"><span class="tag-s">MAINTENANT</span><h3>Vous décrivez</h3><p>Trajet, volume, fréquence et contraintes, via le formulaire ou WhatsApp.</p></div>
+      <div class="step"><span class="tag-s">MAINTENANT</span><h3>On prépare</h3><p>Vos besoins nous aident à dimensionner véhicules et tournées.</p></div>
+      <div class="step"><span class="tag-s">À L'OUVERTURE</span><h3>On vous propose</h3><p>Un prix clair, à la course ou au forfait si c'est régulier.</p></div>
+      <div class="step"><span class="tag-s">À L'OUVERTURE</span><h3>On roule</h3><p>Enlèvement au créneau convenu, et confirmation sur WhatsApp à chaque dépôt.</p></div>
+    </div>
+    <div class="dots" data-for="r-trs"></div>
+  </div>
+</section>
+
+<section class="tight">
+  <div class="wrap" style="max-width:880px">
+    <div class="sec-head"><span class="kicker">Questions fréquentes</span><h2>Ce qu'il faut savoir.</h2></div>
+    <div class="acc">
+      <details open><summary>Quand ouvre le transport ?</summary><p class="a">Le service est en cours de structuration et ouvrira très prochainement. Aucun transport n'est encore réalisé pour l'instant. Pré-enregistrez votre besoin : les premiers inscrits sont prévenus et servis en priorité.</p></details>
+      <details><summary>Et en attendant ?</summary><p class="a">Vos colis stockés chez nous partent déjà partout dans le monde avec nos transporteurs partenaires, depuis notre entrepôt en Normandie. Le transport en propre viendra s'ajouter à ce service.</p></details>
+      <details><summary>Je suis déjà client logistique, ça change quoi ?</summary><p class="a">Une fois le service lancé, on pourra récupérer votre marchandise chez votre fournisseur ou votre atelier et l'amener directement à l'entrepôt. Un seul prestataire, de l'enlèvement à l'expédition.</p></details>
+      <details><summary>Êtes-vous ouverts aux partenariats avec des transporteurs ?</summary><p class="a">Oui. Si vous cherchez un hub, de la sous-traitance ou des enlèvements en Normandie, écrivez-nous avec « Partenariat » dans votre message.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="cta-band">
+  <div class="wrap">
+    <h2>Un trajet en tête ? <em>Soyez le premier servi.</em></h2>
+    <div class="ctas"><a class="btn btn-primary" href="#evaluer">Pré-enregistrer mon besoin</a><a class="btn btn-ghost" href="https://wa.me/33775758121" target="_blank" rel="noopener">WhatsApp</a></div>
+  </div>
+</section>
+
+</main>
+<footer>
+  <div class="wrap">
+    <div>
+      <a class="logo" href="index.html"><span>Centr<span class="dot">.</span></span></a>
+      <p style="margin-top:14px;max-width:36ch">Logistique, import-export et transport depuis la Normandie, vers le monde entier. De l'approvisionnement à la livraison, un seul partenaire.</p>
+    </div>
+    <div><h4>Services</h4><ul><li><a href="logistique.html">Logistique e-commerce</a></li><li><a href="logistique.html#services">B2B et manutention</a></li><li><a href="import-export.html">Import-export</a></li><li><a href="transport.html">Transport</a></li><li><a href="catalogue.html">Catalogue pro</a></li></ul></div>
+    <div><h4>Entreprise</h4><ul><li><a href="index.html#groupe">Vision CENTR Group</a></li><li><a href="logistique.html#tarifs">Tarifs</a></li><li><a href="contact.html">Contact</a></li><li><a href="https://catalogue-centr.vercel.app" target="_blank" rel="noopener">Simulateur catalogue ↗</a></li></ul></div>
+    <div><h4>Contact</h4><ul><li>+33 7 75 75 81 21</li><li>contact@centrsupply.com</li><li>ZAC Lazzaro, 14460 Colombelles</li><li>Normandie (Caen), sur rendez-vous</li></ul></div>
+    <div class="legal"><span>© 2026 Centr Supply, marque de SAS ECOM CENTR · RCS Paris 990 905 879 · membre de CENTR Group</span><span>Mentions légales · Confidentialité</span></div>
+  </div>
+</footer>
+<nav class="mbar" aria-label="Actions rapides">
+  <a class="btn btn-ghost wa" href="https://wa.me/33775758121" target="_blank" rel="noopener">WhatsApp</a>
+  <a class="btn btn-ghost" href="logistique.html#tarifs">Tarifs</a>
+  <a class="btn btn-primary" href="contact.html">Devis</a>
+</nav>
+<script src="app.js"></script>
+</body>
+</html>

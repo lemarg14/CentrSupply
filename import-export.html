@@ -17,15 +17,15 @@
 <body>
 <header class="nav">
   <div class="main">
-    <a class="logo" href="index.html" aria-label="Centr Supply, accueil"><span>centr<span class="dot">.</span></span><small>supply</small></a>
-    <ul class="nav-links"><li><a href="logistique.html">Logistique</a></li><li><a href="import-export.html" aria-current="page">Import-export</a></li><li><a href="index.html#transport">Transport<span class="soon">2027</span></a></li><li><a href="catalogue.html">Catalogue pro</a></li><li><a href="contact.html">Contact</a></li></ul>
+    <a class="logo" href="index.html" aria-label="Centr, accueil"><span>Centr<span class="dot">.</span></span></a>
+    <ul class="nav-links"><li><a href="logistique.html">Logistique</a></li><li><a href="import-export.html" aria-current="page">Import-export</a></li><li><a href="transport.html">Transport<span class="soon">Bientôt</span></a></li><li><a href="catalogue.html">Catalogue pro</a></li><li><a href="contact.html">Contact</a></li></ul>
     <div class="nav-right">
       <button class="theme-btn" id="theme-btn" type="button" aria-label="Changer de thème (clair ou nuit)"><svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg></button>
       <a class="btn btn-primary" href="contact.html">Devis en 2 min</a>
       <button class="menu-btn" id="menu-btn" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Ouvrir le menu"><span></span></button>
     </div>
   </div>
-  <div class="mobile-menu" id="mobile-menu" hidden><div class="wrap"><ul><li><a href="index.html">Accueil</a></li><li><a href="logistique.html">Logistique</a></li><li><a href="import-export.html" aria-current="page">Import-export</a></li><li><a href="index.html#transport">Transport<span class="soon">2027</span></a></li><li><a href="catalogue.html">Catalogue pro</a></li><li><a href="contact.html">Contact</a></li></ul></div></div>
+  <div class="mobile-menu" id="mobile-menu" hidden><div class="wrap"><ul><li><a href="index.html">Accueil</a></li><li><a href="logistique.html">Logistique</a></li><li><a href="import-export.html" aria-current="page">Import-export</a></li><li><a href="transport.html">Transport<span class="soon">Bientôt</span></a></li><li><a href="catalogue.html">Catalogue pro</a></li><li><a href="contact.html">Contact</a></li></ul></div></div>
 </header>
 <main>
 <style>
@@ -61,19 +61,13 @@
       <span class="crumb"><a href="index.html">Accueil</a> / Import-export</span>
       <h1>Le bon fabricant, au bon prix, livré chez vous.</h1>
       <p class="lede">Nous trouvons vos fournisseurs, négocions pour vous, contrôlons la qualité et organisons le transport jusqu'en France. Vous gardez un seul interlocuteur du devis à la livraison.</p>
-      <div class="facts-row"><span>Chine · Turquie · Europe</span><span>Contrôle qualité sur place</span><span>Tout type de produit</span></div>
-      <div class="ctas"><a class="btn btn-primary" href="#brief-ie">Lancer un sourcing <span class="arr">→</span></a><a class="btn btn-ghost" href="#corridors">Nos corridors</a></div>
+      <div class="facts-row"><span>Le monde entier</span><span>Contrôle qualité sur place</span><span>Tout type de produit</span></div>
+      <div class="ctas"><a class="btn btn-primary" href="#brief-ie">Lancer un sourcing <span class="arr">→</span></a><a class="btn btn-ghost" href="#corridors">Notre réseau</a></div>
     </div>
-    <div class="board" id="corridors" aria-label="Corridors d'approvisionnement CENTR">
-      <div class="board-top"><span>CORRIDORS · VERS LA FRANCE</span><span>STATUT</span></div>
-      <div class="lanes">
-        <div class="ln"><span class="cc">CN</span><div><b>Chine</b><small>Fabricants, agents, contrôle qualité, transitaires</small><div class="track"><i style="width:100%"></i></div></div><span class="ph ph-1">Partenaires actifs</span></div>
-        <div class="ln"><span class="cc">EU</span><div><b>Europe</b><small>Fabricants et grossistes, vrac et déstockage</small><div class="track"><i style="width:80%"></i></div></div><span class="ph ph-1">Actif</span></div>
-        <div class="ln"><span class="cc">TR</span><div><b>Turquie</b><small>Textile, maison, accessoires, emballages</small><div class="track"><i style="width:45%"></i></div></div><span class="ph ph-2">En développement</span></div>
-        <div class="ln"><span class="cc">AE</span><div><b>Émirats arabes unis</b><small>Hub vers le Moyen-Orient, l'Afrique et l'Asie</small><div class="track"><i style="width:15%"></i></div></div><span class="ph ph-3">À venir</span></div>
-        <div class="ln"><span class="cc">MA</span><div><b>Maroc</b><small>Distributeurs et partenaires d'importation</small><div class="track"><i style="width:15%"></i></div></div><span class="ph ph-3">À venir</span></div>
-      </div>
-    </div>
+    <div id="corridors"><figure class="globe-wrap glass">
+      <canvas class="globe" aria-label="Globe : Centr expédie et s'approvisionne depuis la Normandie vers le monde entier" role="img"></canvas>
+      <figcaption><b>Normandie → le monde entier</b><span>Approvisionnement et expédition sans frontière, avec nos partenaires sur chaque continent.</span></figcaption>
+    </figure></div>
   </div>
 </section>
 
@@ -87,7 +81,7 @@
     <div class="grid3 rail" id="r-src">
       <div class="card"><span class="mono">RECHERCHE</span><h3>Fournisseurs vérifiés</h3><p>Identification, comparaison et vérification des fabricants. Vous recevez une présélection claire.</p><ul class="checks"><li>Prix et conditions</li><li>Capacités et délais</li><li>Certifications</li></ul></div>
       <div class="card"><span class="mono">NÉGOCIATION</span><h3>Les meilleures conditions</h3><p>Nous négocions pour vous les points qui font votre marge.</p><ul class="checks"><li>Prix unitaires et quantités minimales</li><li>Personnalisation et packaging</li><li>Paiement et réassort</li></ul></div>
-      <div class="card"><span class="mono">QUALITÉ</span><h3>Contrôle avant départ</h3><p>Des inspecteurs partenaires vérifient sur place, avant que vous ne payiez le solde.</p><ul class="checks"><li>Validation des échantillons</li><li>Suivi de production</li><li>Inspection avant expédition</li></ul></div>
+      <div class="card"><span class="mono">QUALITÉ</span><h3>Contrôle avant départ</h3><p>Des inspecteurs partenaires vérifient sur place, partout dans le monde, avant que vous ne payiez le solde.</p><ul class="checks"><li>Validation des échantillons</li><li>Suivi de production</li><li>Inspection avant expédition</li></ul></div>
     </div>
     <div class="dots" data-for="r-src"></div>
   </div>
@@ -130,7 +124,7 @@
         <div class="kicker">Export</div>
         <h2>Vendre hors de France.</h2>
       </div>
-      <p class="lede">Vous fabriquez ou distribuez en France et voulez vendre en Belgique, en Suisse, en Allemagne, au Maroc ou aux Émirats ? Nous organisons le transport, le stockage local et la recherche de distributeurs.</p>
+      <p class="lede">Vous fabriquez ou distribuez en France et voulez vendre partout dans le monde, de l'Europe aux Émirats, en passant par l'Afrique ou l'Amérique ? Nous organisons le transport, le stockage local et la recherche de distributeurs.</p>
       <div class="ctas" style="margin-top:20px"><a class="btn btn-line" href="contact.html#import-export">Parler d'export <span class="arr">→</span></a></div>
     </div>
   </div>
@@ -144,7 +138,7 @@
       <div class="step"><span class="tag-s">OFFRES</span><h3>Présélection</h3><p>Fournisseurs comparés, échantillons.</p></div>
       <div class="step"><span class="tag-s">QC</span><h3>Production contrôlée</h3><p>Suivi et inspection avant départ.</p></div>
       <div class="step"><span class="tag-s">TRANSPORT</span><h3>Import</h3><p>Transport, documents, dédouanement.</p></div>
-      <div class="step"><span class="tag-s">STOCK</span><h3>Arrivée à Caen</h3><p>Stockage et expédition si vous le souhaitez.</p></div>
+      <div class="step"><span class="tag-s">STOCK</span><h3>Arrivée en Normandie</h3><p>Stockage et expédition si vous le souhaitez.</p></div>
     </div>
     <div class="dots" data-for="r-ie"></div>
   </div>
@@ -168,7 +162,7 @@
       </div>
       <div class="f"><label for="ie-msg">Précisions</label><textarea id="ie-msg" data-k="Précisions" placeholder="Matière, personnalisation, délai, pays d'origine souhaité…"></textarea></div>
       <button class="btn btn-primary" type="submit">Préparer ma demande <span class="arr">→</span></button>
-      <p class="form-out" aria-live="polite">Votre demande s'ouvre dans WhatsApp, prête à envoyer.</p>
+      <p class="form-out" aria-live="polite">Votre demande s'ouvre dans WhatsApp, prête à envoyer. Réponse en moins de 12 h.</p>
     </form>
   </div>
 </section>
@@ -177,12 +171,12 @@
 <footer>
   <div class="wrap">
     <div>
-      <a class="logo" href="index.html"><span>centr<span class="dot">.</span></span><small>supply</small></a>
-      <p style="margin-top:14px;max-width:36ch">Logistique, import-export et bientôt transport dernier kilomètre. De l'approvisionnement à la livraison, un seul partenaire.</p>
+      <a class="logo" href="index.html"><span>Centr<span class="dot">.</span></span></a>
+      <p style="margin-top:14px;max-width:36ch">Logistique, import-export et transport depuis la Normandie, vers le monde entier. De l'approvisionnement à la livraison, un seul partenaire.</p>
     </div>
-    <div><h4>Services</h4><ul><li><a href="logistique.html">Logistique e-commerce</a></li><li><a href="logistique.html#services">B2B et manutention</a></li><li><a href="import-export.html">Import-export</a></li><li><a href="index.html#transport">Transport dernier km</a></li><li><a href="catalogue.html">Catalogue pro</a></li></ul></div>
+    <div><h4>Services</h4><ul><li><a href="logistique.html">Logistique e-commerce</a></li><li><a href="logistique.html#services">B2B et manutention</a></li><li><a href="import-export.html">Import-export</a></li><li><a href="transport.html">Transport</a></li><li><a href="catalogue.html">Catalogue pro</a></li></ul></div>
     <div><h4>Entreprise</h4><ul><li><a href="index.html#groupe">Vision CENTR Group</a></li><li><a href="logistique.html#tarifs">Tarifs</a></li><li><a href="contact.html">Contact</a></li><li><a href="https://catalogue-centr.vercel.app" target="_blank" rel="noopener">Simulateur catalogue ↗</a></li></ul></div>
-    <div><h4>Contact</h4><ul><li>+33 7 75 75 81 21</li><li>contact@centrsupply.com</li><li>Colombelles (Caen), sur rendez-vous</li></ul></div>
+    <div><h4>Contact</h4><ul><li>+33 7 75 75 81 21</li><li>contact@centrsupply.com</li><li>ZAC Lazzaro, 14460 Colombelles</li><li>Normandie (Caen), sur rendez-vous</li></ul></div>
     <div class="legal"><span>© 2026 Centr Supply, marque de SAS ECOM CENTR · RCS Paris 990 905 879 · membre de CENTR Group</span><span>Mentions légales · Confidentialité</span></div>
   </div>
 </footer>
