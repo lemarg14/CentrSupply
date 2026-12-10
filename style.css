@@ -12,7 +12,8 @@
   --shadow:0 1px 2px rgba(14,20,16,.04),0 24px 60px -28px rgba(30,60,20,.28);
   --dark:#111410; --dark-2:#1A1E18; --dark-fg:#F3F6EF; --dark-muted:#9BA396; --dark-line:rgba(255,255,255,.10);
   --ok:#2E8B57; --warn:#B26B00; --risk:#C2412D; --steel:#8A9A8E;
-  --display:"Syne","Onest",system-ui,sans-serif;
+  --display:"Montserrat","Onest",system-ui,sans-serif;
+  --brand:"Syne","Montserrat",system-ui,sans-serif;
   --body:"Onest",system-ui,-apple-system,"Segoe UI",sans-serif;
   --mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
   --wrap:1200px; --r:24px;
@@ -339,3 +340,31 @@ h1,h2{overflow-wrap:break-word;hyphens:manual}
 .globe-wrap figcaption b{font-family:var(--display);font-weight:700;font-size:1.15rem;letter-spacing:-.02em}
 .globe-wrap figcaption span{font-size:.9rem;color:var(--muted)}
 .status.soon::before{background:#F5A524}
+
+/* v4.3 — readable display face + phone centring */
+h1,h2{letter-spacing:-.035em}
+h1{line-height:1.02}
+@media (max-width:734px){
+  .hero-copy,.phero-copy,.ie .txt{text-align:center;justify-items:center}
+  .hero-copy .lede,.phero-copy .lede,.ie .txt .lede{margin-inline:auto}
+  .hero-copy .kicker,.phero-copy .kicker,.ie .txt .kicker{justify-self:center}
+  .hero-copy .ctas,.phero-copy .ctas,.ie .txt .ctas{width:100%}
+  .trust,.facts-row,.strike{justify-content:center}
+  .crumb{justify-self:center}
+  .cta-band .wrap{text-align:center;justify-items:center}
+  .cta-band h2{text-align:center;margin-inline:auto}
+  .cta-band .ctas{width:100%}
+  .sec-head{text-align:center}
+  .figs>div{text-align:center;justify-items:center}
+  .step,.card{text-align:left}
+  .globe-wrap{padding:12px}
+  footer>.wrap{text-align:left}
+}
+@media (max-width:734px){.ctas .btn{white-space:normal;line-height:1.2;text-align:center}}
+
+/* v4.4 — Montserrat headings, Syne kept for the logo only */
+h1,h2,h3{font-weight:700}
+h1,h2{letter-spacing:-.03em}
+h3{letter-spacing:-.01em}
+.logo{font-family:var(--brand);font-weight:800;letter-spacing:-.02em}
+.figs b,.bigv,.svx .pr b,.eco .num,.big{font-weight:700}
